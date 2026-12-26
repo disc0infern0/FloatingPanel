@@ -16,6 +16,7 @@ public final class FloatingPanel<Content: View>: NSPanel, NSWindowDelegate {
     @Binding var sourceViewFrameInScreen: CGRect?
     @Binding var presentationAnchorInSourceView: CGPoint?
     var lastPresentationAnchor: CGPoint?
+    var hasPersistedFrame = false
     var isAnimatingPresentation = false
     var isAnimatingClose = false
     var onPanelClose: (() -> Void)?
@@ -54,7 +55,7 @@ public final class FloatingPanel<Content: View>: NSPanel, NSWindowDelegate {
             defer: false
         )
 
-        setFrameUsingName(id)
+        hasPersistedFrame = setFrameUsingName(id)
         isFloatingPanel = true
         level = .floating
         hidesOnDeactivate = false

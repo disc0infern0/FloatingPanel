@@ -40,7 +40,7 @@ extension FloatingPanel  {
 
     private func resolvedFrame(anchor: CGPoint) -> CGRect {
         // `setFrameUsingName` was already applied in init, so `frame` here reflects a restored frame if one exists.
-        if frame.origin != .zero || frame.size != defaultSize {
+        if hasPersistedFrame {
             return clampToVisibleScreen(frame, anchor: anchor)
         }
 
@@ -143,6 +143,7 @@ extension FloatingPanel  {
         guard frame.width >= minSize.width, frame.height >= minSize.height else { return }
         guard frame.origin.x.isFinite, frame.origin.y.isFinite, frame.width.isFinite, frame.height.isFinite else { return }
         saveFrame(usingName: panelID)
+        hasPersistedFrame = true
     }
 
     /// Resizes the panel to fit its content, holding the top edge still.
@@ -170,6 +171,7 @@ extension FloatingPanel  {
         newFrame.origin.y = max(newFrame.origin.y, NSScreen.main?.visibleFrame.minY ?? newFrame.origin.y)
         setFrame(newFrame, display: true)
         saveFrame(usingName: panelID)
+        hasPersistedFrame = true
     }
 }
 #endif
